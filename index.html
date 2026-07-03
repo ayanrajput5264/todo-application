@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rao Ayan | Todo App</title>
+
+<!-- SweetAlert2 library for popups -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#0f172a',
+          card: '#1e293b',
+          accent: '#6366f1',
+          accent2: '#22d3ee',
+        },
+        keyframes: {
+          fadeIn: {
+            '0%': { opacity: 0, transform: 'translateY(-6px)' },
+            '100%': { opacity: 1, transform: 'translateY(0)' },
+          },
+        },
+        animation: {
+          fadeIn: 'fadeIn .25s ease',
+        },
+      },
+    },
+  }
+</script>
+
+<!-- Small extra style Tailwind utilities can't cover (scrollbar) -->
+<style>
+  ::-webkit-scrollbar{ width: 6px; }
+  ::-webkit-scrollbar-thumb{ background: #6366f1; border-radius: 10px; }
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-5 bg-gradient-to-br from-bg to-[#1e1b4b] font-sans">
+
+  <div class="w-full max-w-[480px] bg-card rounded-2xl p-7 shadow-2xl border border-white/5">
+
+    <h1 class="text-2xl font-bold text-slate-200 text-center mb-1">📝 My Tasks</h1>
+    <p class="text-center text-slate-400 text-xs mb-6">Rao Ayan's Task Manager</p>
+
+    <div class="flex gap-2.5 mb-5">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="Add a new task..."
+        class="flex-1 px-3.5 py-3 rounded-xl border border-white/10 bg-bg text-slate-200 text-sm outline-none focus:border-accent transition"
+      >
+      <button
+        id="addBtn"
+        class="px-5 rounded-xl text-white font-semibold text-sm bg-gradient-to-br from-accent to-accent2 hover:-translate-y-0.5 transition"
+      >Add</button>
+    </div>
+
+    <ul id="taskList" class="flex flex-col gap-2.5 max-h-[340px] overflow-y-auto"></ul>
+
+  </div>
+
+  <!-- External JS file -->
+  <script src="app.js"></script>
+
+</body>
+</html>
